@@ -9,6 +9,10 @@ extern double correct_angle;
 
 // --- Function Declarations (lowerCamelCase) ---
 void driveChassis(double left_power, double right_power);
+void intake(bool r1 = true , bool r2 = true);
+void outtake(bool l1 = true, bool l2 = true);
+void intake_p(bool button_b = true);
+void outtake_p(bool button_down_arrow = true);
 
 double getInertialHeading();
 double normalizeTarget(double angle);

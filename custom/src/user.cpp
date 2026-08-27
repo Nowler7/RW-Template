@@ -6,7 +6,7 @@
 // Modify autonomous, driver, or pre-auton code below
 
 void runAutonomous() {
-  int auton_selected = 3;
+  int auton_selected = 1;
   switch(auton_selected) {
     case 1:
       exampleAuton();
@@ -15,7 +15,6 @@ void runAutonomous() {
       exampleAuton2();
       break;  
     case 3:
-      redGoalRush();
       break;
     case 4:
       break; 
@@ -64,7 +63,9 @@ void runDriver() {
     button_right_arrow = controller_1.ButtonRight.pressing();
 
     // default tank drive or replace it with your preferred driver code here: 
-    driveChassis(ch3 * 0.12, ch2 * 0.12);
+    driveChassis((((ch3 * 0.2)+(ch1 * 0.2))), ((ch3 * 0.2)-(ch1 * 0.2)));
+    intake(r1, r2);
+    outtake(l1, l2);
 
     wait(10, msec); 
   }

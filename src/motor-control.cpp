@@ -32,6 +32,75 @@ void driveChassis(double left_power, double right_power) {
   right_chassis.spin(fwd, right_power, voltageUnits::volt);
 }
 
+// intake & outtake Variables 
+int intakeState = 0;   // 0 = off, 1 = forward, 2 = reverse
+int outtakeState = 0;
+bool prevR1 = false, prevR2 = false;
+bool prevL1 = false, prevL2 = false;
+
+void intake(bool r1, bool r2) {
+  if (r1 && !prevR1) {
+    intakeState = (intakeState == 1) ? 0 : 1;
+  }
+  if (r2 && !prevR2) {
+    intakeState = (intakeState == 2) ? 0 : 2;
+  }
+
+  if (intakeState == 1) {
+    intake_motor1.spin(fwd, 100, voltageUnits::volt);
+    intake_motor2.spin(fwd, 100, voltageUnits::volt);
+  } 
+  else if (intakeState == 2) {
+    intake_motor1.spin(reverse, 100, voltageUnits::volt);
+    intake_motor2.spin(reverse, 100, voltageUnits::volt);
+  } 
+  else {
+    intake_motor1.stop();
+    intake_motor2.stop();
+  }
+
+  prevR1 = r1;
+  prevR2 = r2;
+}
+
+void outtake(bool l1, bool l2) {
+  if (l1 && !prevL1) {
+    outtakeState = (outtakeState == 1) ? 0 : 1;
+  }
+  if (l2 && !prevL2) {
+    outtakeState = (outtakeState == 2) ? 0 : 2;
+  }
+
+  if (outtakeState == 1) {
+    outtake_motor.spin(fwd, 100, voltageUnits::volt);
+  } 
+  else if (outtakeState == 2) {
+    outtake_motor.spin(reverse, 100, voltageUnits::volt);
+  } 
+  else {
+    outtake_motor.stop();
+  }
+
+  prevL1 = l1;
+  prevL2 = l2;
+}
+
+void intake_p(bool button_b){
+  if (button_b == true){
+    intake_piston.set(true);
+  } else if (button_b == false){
+    intake_piston.set(false);
+  }
+}
+
+void outtake_p(bool button_down_arrow){
+  if (button_down_arrow == true){
+    outtake_piston.set(true);
+  } else if (button_down_arrow == false){
+    outtake_piston.set(false);
+  }
+}
+
 /*
  * Stops both chassis motors with the specified brake type.
  * - type: Brake mode (coast, brake, or hold).
